@@ -1,17 +1,14 @@
 import pandas as pd  
 import psycopg2
+import joblib
+import os
 from utils.transformer import year_to_old, year_feature_names
-from sklearn.preprocessing import FunctionTransformer
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, OrdinalEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import FunctionTransformer
-from sklearn.preprocessing import OneHotEncoder
-from sklearn.preprocessing import OrdinalEncoder
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.pipeline import Pipeline
-import joblib
 from dotenv import load_dotenv
-import os
 
 load_dotenv()
 

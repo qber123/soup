@@ -1,4 +1,5 @@
 import re
+
 def parse_year(description):
     return re.search(r'(\d{4})(?=\s*г\.)', description).group()
 

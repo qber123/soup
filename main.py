@@ -1,22 +1,13 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
 import pandas as pd
 import uvicorn
 import joblib
 from utils.transformer import year_to_old, year_feature_names
+from schemas.car import CarFeatures
 
 
 app = FastAPI()
 
-
-class CarFeatures(BaseModel):
-    year: int
-    body: str
-    condition: str
-    engine_capacity: float
-    fuel_type: str
-    gearbox: str
-    mileage: float | None = None
 
 @app.post("/model/")
 def prediction(features: CarFeatures):
